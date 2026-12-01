@@ -1,0 +1,25 @@
+class Solution:
+    def topKFrequent(self, nums: List[int], k: int) -> List[int]:
+        bucket = [[] for i in range(len(nums) + 1)]
+
+        freq = {}
+        for n in nums:
+            if n not in freq:
+                freq[n] = 0
+            freq[n] += 1
+        
+        for key, v in freq.items():
+            bucket[v].append(key)
+        
+        result = []
+        for i in range(len(nums), 0, -1):
+            for n in bucket[i]:
+                result.append(n)
+                if len(result) == k:
+                    return result
+                    
+
+
+
+
+        
